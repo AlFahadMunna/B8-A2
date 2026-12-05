@@ -1,5 +1,6 @@
 import express from "express";
 import cors from "cors";
+import authRouter from "./modules/auth/auth.route";
 
 const app = express();
 
@@ -10,5 +11,6 @@ app.use(express.urlencoded({ extended: true }));
 app.get("/", (req, res) => {
   res.send({ success: true, message: "hello world" });
 });
+app.use("/api/v1/auth", authRouter);
 
 export default app;
