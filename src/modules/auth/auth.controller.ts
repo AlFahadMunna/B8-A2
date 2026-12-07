@@ -1,6 +1,5 @@
 import { RequestHandler } from "express";
 import { authService } from "./auth.service";
-import { email } from "zod";
 
 const signup: RequestHandler = async (req, res, next) => {
   try {
