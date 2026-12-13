@@ -36,11 +36,18 @@ const login = async (email: string, password: string) => {
   const user = isUserExists.rows[0];
 
   if (!user || !passwordHelpers.compareHash(password, user.password)) {
-    const error = new Error("Invalid Email or Password");
-    throw error;
+    throw new AppError(401, "Invalid Email or Password");
   }
   const token = jwtHelpers.generateToken({ id: user.id, role: user.role });
-  return { user, token };
+  return {
+    token,
+    user: {
+      id: user.id,
+      name: user.name,
+      email: user.email,
+      role: user.role,
+    },
+  };
 };
 
 export const authService = {
