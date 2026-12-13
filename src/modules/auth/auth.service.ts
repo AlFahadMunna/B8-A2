@@ -2,7 +2,7 @@ import { pool } from "../../config/db";
 import { AppError } from "../../utils/AppError";
 import { jwtHelpers } from "../../utils/jwtHelpers";
 import { passwordHelpers } from "../../utils/passwordHelpers";
-import { IUser } from "./auth.interface";
+import { ILogin, IUser } from "./auth.interface";
 
 const signup = async (payload: IUser) => {
   const { name, email, password, role } = payload;
@@ -27,7 +27,8 @@ const signup = async (payload: IUser) => {
 
   return result.rows[0];
 };
-const login = async (email: string, password: string) => {
+const login = async (payload: ILogin) => {
+  const { email, password } = payload;
   const isUserExists = await pool.query<IUser>(
     "SELECT * FROM users WHERE email = $1",
     [email],
