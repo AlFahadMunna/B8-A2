@@ -5,7 +5,6 @@ const createEvent = async (organizerId: number, payload: IEvent) => {
   const { title, description, category, date, location, total_seats, price } =
     payload;
 
-  // available_seats always starts equal to total_seats
   const result = await pool.query<IEvent>(
     `INSERT INTO events (
       title, description, category, date, location,
@@ -29,6 +28,26 @@ const createEvent = async (organizerId: number, payload: IEvent) => {
   return result.rows[0];
 };
 
+const getAllEvents = async (search?: string) => {
+  const trimmedSearch = search?.trim();
+
+  if (trimmedSearch) {
+    const result = await pool.query(
+      `SELECT * FROM events
+       WHERE title ILIKE $1 OR description ILIKE $1
+       ORDER BY created_at DESC`,
+      [`%${trimmedSearch}%`],
+    );
+    return result.rows;
+  }
+
+  const result = await pool.query(
+    "SELECT * FROM events ORDER BY created_at DESC",
+  );
+  return result.rows;
+};
+
 export const eventService = {
   createEvent,
+  getAllEvents,
 };
