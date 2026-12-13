@@ -8,7 +8,6 @@ const createEvent: RequestHandler = async (req, res) => {
   } catch (error: unknown) {
     res.send({
       message: error instanceof Error ? error.message : "Something went wrong",
-      data: error,
     });
   }
 };

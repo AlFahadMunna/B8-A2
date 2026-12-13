@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { eventController } from "./event.controller";
 
 const eventRouter = Router();
 
