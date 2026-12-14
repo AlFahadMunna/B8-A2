@@ -176,9 +176,46 @@ const updateEvent = async (
   return updatedResult.rows[0];
 };
 
+const deleteEvent = async (eventId: number, user: JwtUserPayload) => {
+  const existingResult = await pool.query<{ id: number; organizer_id: number }>(
+    "SELECT id, organizer_id FROM events WHERE id = $1",
+    [eventId],
+  );
+
+  const existingEvent = existingResult.rows[0];
+  if (!existingEvent) {
+    throw new AppError(404, "Event not found");
+  }
+
+  if (user.role !== "organizer" || existingEvent.organizer_id !== user.id) {
+    throw new AppError(
+      403,
+      "Forbidden: You can only delete events that you created",
+    );
+  }
+
+  const confirmedResult = await pool.query<{ count: number }>(
+    `SELECT COUNT(*)::int AS vount
+     FROM bookings
+     WHERE event_id = $1 AND status = 'confirmed'`,
+    [eventId],
+  );
+
+  const confirmedCount = confirmedResult.rows[0]?.count ?? 0;
+  if (confirmedCount > 0) {
+    throw new AppError(
+      400,
+      "Cannot delete event because it has confirmed bookings",
+    );
+  }
+
+  await pool.query("DELETE FROM events WHERE id = $1", [eventId]);
+};
+
 export const eventService = {
   createEvent,
   getAllEvents,
   getEventById,
   updateEvent,
+  deleteEvent,
 };

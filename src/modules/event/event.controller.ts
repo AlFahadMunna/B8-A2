@@ -30,10 +30,15 @@ const updateEvent: RequestHandler = async (req, res) => {
   );
   sendResponse(res, 200, "Event updated successfully", updatedEvent);
 };
-
+const deleteEvent: RequestHandler = async (req, res) => {
+  const eventId = parseIdParam(req.params.id);
+  await eventService.deleteEvent(eventId, req.user!);
+  sendResponse(res, 200, "Event deleted successfully", null);
+};
 export const eventController = {
   createEvent,
   getAllEvents,
   getEventById,
   updateEvent,
+  deleteEvent,
 };

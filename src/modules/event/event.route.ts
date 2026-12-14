@@ -23,4 +23,6 @@ eventRouter.patch(
   eventController.updateEvent,
 );
 
+eventRouter.delete("/:id", authenticate, eventController.deleteEvent);
+
 export default eventRouter;
