@@ -195,7 +195,7 @@ const deleteEvent = async (eventId: number, user: JwtUserPayload) => {
   }
 
   const confirmedResult = await pool.query<{ count: number }>(
-    `SELECT COUNT(*)::int AS vount
+    `SELECT COUNT(*)::int AS count
      FROM bookings
      WHERE event_id = $1 AND status = 'confirmed'`,
     [eventId],
