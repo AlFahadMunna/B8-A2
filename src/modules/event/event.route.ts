@@ -5,6 +5,7 @@ import { authenticate, authorize } from "../../middleware/auth.middleware";
 const eventRouter = Router();
 
 eventRouter.get("/", eventController.getAllEvents);
+eventRouter.get("/:id", eventController.getEventById);
 
 eventRouter.post(
   "/",
