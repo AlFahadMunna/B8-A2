@@ -1,6 +1,7 @@
 import { pool } from "../../config/db";
+import { JwtUserPayload } from "../../middleware";
 import { AppError } from "../../utils/AppError";
-import { IEvent } from "./event.interface";
+import { IEvent, UpdateEventInput } from "./event.interface";
 
 const createEvent = async (organizerId: number, payload: IEvent) => {
   const { title, description, category, date, location, total_seats, price } =
@@ -98,8 +99,86 @@ const getEventById = async (eventId: number) => {
   };
 };
 
+const updateEvent = async (
+  eventId: number,
+  user: JwtUserPayload,
+  payload: UpdateEventInput,
+) => {
+  const existingResult = await pool.query(
+    "SELECT * FROM events WHERE id = $1",
+    [eventId],
+  );
+
+  const existingEvent = existingResult.rows[0];
+  if (!existingEvent) {
+    throw new AppError(404, "Event not found");
+  }
+
+  if (user.role !== "organizer" || existingEvent.organizer_id !== user.id) {
+    throw new AppError(
+      403,
+      "Forbidden: You can only update events that you created",
+    );
+  }
+
+  const allowedFields = [
+    "title",
+    "description",
+    "category",
+    "date",
+    "location",
+    "total_seats",
+    "price",
+  ] as const;
+
+  const setClauses: string[] = [];
+  const values: unknown[] = [];
+
+  for (const field of allowedFields) {
+    const value = payload[field];
+    if (value !== undefined) {
+      values.push(value);
+      setClauses.push(`${field} = $${values.length}`);
+    }
+  }
+
+  if (payload.total_seats !== undefined) {
+    const soldResult = await pool.query<{ sold: number }>(
+      `SELECT COALESCE(SUM(tickets_booked), 0)::int AS sold
+       FROM bookings
+       WHERE event_id = $1 AND status = 'confirmed'`,
+      [eventId],
+    );
+
+    const soldTickets = soldResult.rows[0]?.sold ?? 0;
+    const newAvailableSeats = payload.total_seats - soldTickets;
+
+    if (newAvailableSeats < 0) {
+      throw new AppError(
+        400,
+        "Total seats cannot be lower than already confirmed booked tickets",
+      );
+    }
+
+    values.push(newAvailableSeats);
+    setClauses.push(`available_seats = $${values.length}`);
+  }
+
+  values.push(eventId);
+  const updateQuery = `
+    UPDATE events
+    SET ${setClauses.join(", ")}, updated_at = NOW()
+    WHERE id = $${values.length}
+    RETURNING *
+  `;
+
+  const updatedResult = await pool.query(updateQuery, values);
+  return updatedResult.rows[0];
+};
+
 export const eventService = {
   createEvent,
   getAllEvents,
   getEventById,
+  updateEvent,
 };
