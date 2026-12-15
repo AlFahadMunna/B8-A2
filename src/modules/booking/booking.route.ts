@@ -11,5 +11,6 @@ bookingRouter.post(
   validateBody(createBookingSchema),
   bookingController.createBooking,
 );
+bookingRouter.get("/", authenticate, bookingController.getUserBookings);
 
 export default bookingRouter;
