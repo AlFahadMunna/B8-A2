@@ -27,6 +27,24 @@ CREATE TABLE IF NOT EXISTS users (
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
       updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
+
+    CREATE TABLE IF NOT EXISTS bookings (
+      id SERIAL PRIMARY KEY,
+      event_id INTEGER NOT NULL REFERENCES events(id) ON DELETE CASCADE,
+      attendee_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      tickets_booked INTEGER NOT NULL CHECK (tickets_booked > 0),
+      total_price NUMERIC(10, 2) NOT NULL CHECK (total_price >= 0),
+      status VARCHAR(20) NOT NULL DEFAULT 'confirmed'
+        CHECK (status IN ('confirmed', 'cancelled')),
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+
+     CREATE INDEX IF NOT EXISTS idx_events_organizer_id ON events(organizer_id);
+
+      CREATE INDEX IF NOT EXISTS idx_bookings_event_id ON bookings(event_id);
+
+      CREATE INDEX IF NOT EXISTS idx_bookings_attendee_id ON bookings(attendee_id);
 `;
 
 export const initDB = async () => {
