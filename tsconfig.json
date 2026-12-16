@@ -3,11 +3,11 @@
     "rootDir": "./src",
     "outDir": "./dist",
 
-    "module": "CommonJS",
+    "module": "nodenext",
     "target": "ES2022",
-    "moduleResolution": "Node",
-
+    "moduleResolution": "nodenext",
     "types": ["node"],
+
     "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
     "resolveJsonModule": true,
