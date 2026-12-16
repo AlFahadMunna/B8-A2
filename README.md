@@ -7,7 +7,7 @@ A scalable, modular RESTful backend API for managing community events, real-time
 ## 🔗 Project Links
 
 - **GitHub Repository:** https://github.com/AlFahadMunna/B8-A2
-- **Live Deployment URL:**
+- **Live Deployment URL:**https://b8-a2-12.onrender.com/
 - **Technical Interview Video:** Answer-1 https://youtu.be/VSCXjJDU0TI?si=cqGykxbiI4n2R6B4
   Answer-2 https://youtu.be/7Ll41pOOWeA?si=_f554GH8Qj18r8WZ
 
