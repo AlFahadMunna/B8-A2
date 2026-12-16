@@ -6,9 +6,10 @@ A scalable, modular RESTful backend API for managing community events, real-time
 
 ## 🔗 Project Links
 
-- **GitHub Repository:** https://github.com/AlFahadMunna/EventHive-Api
-- **Live Deployment URL:** https://eventhive-api-xunc.onrender.com/
-- **Technical Interview Video:** `` _(Replace with public YouTube Unlisted / Google Drive link)_
+- **GitHub Repository:** https://github.com/AlFahadMunna/B8-A2
+- **Live Deployment URL:**
+- **Technical Interview Video:** Answer-1 https://youtu.be/VSCXjJDU0TI?si=cqGykxbiI4n2R6B4
+  Answer-2 https://youtu.be/7Ll41pOOWeA?si=_f554GH8Qj18r8WZ
 
 ---
 
@@ -34,53 +35,6 @@ A scalable, modular RESTful backend API for managing community events, real-time
 | **Authentication** | `jsonwebtoken` (JWT) & `bcrypt`                                                 |
 | **Validation**     | `zod`                                                                           |
 | **Architecture**   | Feature-based Modular Layered Architecture (`route` → `controller` → `service`) |
-
----
-
-## 📂 Project Structure
-
-```text
-EventHive/
-├── .env
-├── .gitignore
-├── package.json
-├── tsconfig.json
-├── README.md
-└── src/
-    ├── app.ts
-    ├── server.ts
-    ├── config/
-    │   └── index.ts
-    ├── db/
-    │   └── index.ts
-    ├── middleware/
-    │   ├── auth.middleware.ts
-    │   ├── error.middleware.ts
-    │   ├── notFound.middleware.ts
-    │   └── validate.middleware.ts
-    ├── types/
-    │   └── express.d.ts
-    ├── utils/
-    │   ├── AppError.ts
-    │   ├── parseId.ts
-    │   └── sendResponse.ts
-    └── modules/
-        ├── auth/
-        │   ├── auth.controller.ts
-        │   ├── auth.route.ts
-        │   ├── auth.service.ts
-        │   └── auth.validation.ts
-        ├── event/
-        │   ├── event.controller.ts
-        │   ├── event.route.ts
-        │   ├── event.service.ts
-        │   └── event.validation.ts
-        └── booking/
-            ├── booking.controller.ts
-            ├── booking.route.ts
-            ├── booking.service.ts
-            └── booking.validation.ts
-```
 
 ---
 
