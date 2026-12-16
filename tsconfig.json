@@ -5,7 +5,7 @@
 
     "module": "nodenext",
     "target": "ES2022",
-    "moduleResolution": "nodenext",
+    "moduleResolution": "bundler",
     "types": ["node"],
 
     "esModuleInterop": true,
